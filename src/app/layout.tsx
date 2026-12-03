@@ -5,6 +5,8 @@ import { GoogleTagManager } from "@next/third-parties/google";
 import { QuickActions } from "@/components/QuickActions";
 import "./globals.css";
 
+const metaPixelId = "1387940653303189";
+
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
   subsets: ["latin"],
@@ -65,12 +67,47 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         }}
       />
       <body className="min-h-full flex flex-col bg-cream text-ink pb-24 xl:pb-0 overflow-x-hidden max-w-full relative">
+        <Script id="meta-pixel" strategy="afterInteractive">
+          {`
+            (function (window, document) {
+              if (window.fbq) return;
+              var fbq = window.fbq = function () {
+                if (fbq.callMethod) {
+                  fbq.callMethod.apply(fbq, arguments);
+                } else {
+                  fbq.queue.push(arguments);
+                }
+              };
+              window._fbq = window._fbq || fbq;
+              fbq.push = fbq;
+              fbq.loaded = true;
+              fbq.version = '2.0';
+              fbq.queue = [];
+
+              var script = document.createElement('script');
+              script.async = true;
+              script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+              document.head.appendChild(script);
+            })(window, document);
+            window.fbq('init', '${metaPixelId}');
+            window.fbq('track', 'PageView');
+          `}
+        </Script>
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-PW4F5S6P"
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}
+          />
+          {/* The tracking request uses the supplied 1×1 image URL directly. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`}
+            width={1}
+            height={1}
+            alt=""
+            style={{ display: "none" }}
           />
         </noscript>
         {children}
