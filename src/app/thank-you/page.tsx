@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function ThankYouPage() {
   return (
     <>
-      <Header />
+      <Header sectionPath="/" />
       <main>
         <section className="bg-cream py-20 md:py-28">
           <Container className="max-w-xl text-center">
@@ -24,7 +24,7 @@ export default function ThankYouPage() {
           </Container>
         </section>
       </main>
-      <Footer />
+      <Footer sectionPath="/" />
     </>
   );
 }

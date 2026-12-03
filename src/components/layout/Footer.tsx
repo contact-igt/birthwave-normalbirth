@@ -11,7 +11,7 @@ const quickLinks = [
   { label: "FAQs", href: "#faqs" },
 ];
 
-export function Footer() {
+export function Footer({ sectionPath = "" }: { sectionPath?: string }) {
   return (
     <footer className="flex min-h-[420px] flex-col justify-between bg-footer py-16 text-white">
       <Container>
@@ -42,7 +42,7 @@ export function Footer() {
               <ul className="mt-4 flex flex-col gap-2.5">
                 {quickLinks.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href} className="text-[14px] sm:text-[14.5px] text-footer-secondary transition-colors hover:text-white">
+                    <a href={sectionPath + link.href} className="text-[14px] sm:text-[14.5px] text-footer-secondary transition-colors hover:text-white">
                       {link.label}
                     </a>
                   </li>

@@ -14,7 +14,7 @@ const navItems = [
   { label: "FAQs", href: "#faqs" },
 ];
 
-export function Header() {
+export function Header({ sectionPath = "" }: { sectionPath?: string }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -40,7 +40,7 @@ export function Header() {
           {navItems.map((item) => (
             <a
               key={item.label}
-              href={item.href}
+              href={sectionPath + item.href}
               className="text-[16px] font-medium text-ink/80 transition-colors hover:text-brown"
             >
               {item.label}
@@ -49,7 +49,7 @@ export function Header() {
         </nav>
 
         <a
-          href="#contact-form"
+          href={sectionPath + "#contact-form"}
           className="hidden rounded-full bg-brown px-5 py-2.5 text-[16px] font-semibold text-white transition-all duration-150 hover:bg-brown-600 active:scale-[0.98] lg:inline-block"
         >
           Book Appointment
@@ -85,7 +85,7 @@ export function Header() {
             {navItems.map((item) => (
               <a
                 key={item.label}
-                href={item.href}
+                href={sectionPath + item.href}
                 onClick={() => setOpen(false)}
                 className="min-h-11 flex items-center border-b border-border/60 py-2.5 text-base font-medium text-ink/85 last:border-b-0"
               >
@@ -96,7 +96,7 @@ export function Header() {
               <a href={site.phoneHref} className="min-h-11 rounded-full border border-border bg-white py-2.5 text-center text-sm font-semibold text-ink">
                 Call {site.phone}
               </a>
-              <a href="#contact-form" onClick={() => setOpen(false)} className="min-h-11 rounded-full bg-brown py-2.5 text-center text-sm font-semibold text-white flex items-center justify-center">
+              <a href={sectionPath + "#contact-form"} onClick={() => setOpen(false)} className="min-h-11 rounded-full bg-brown py-2.5 text-center text-sm font-semibold text-white flex items-center justify-center">
                 Book Appointment
               </a>
             </div>
