@@ -25,6 +25,15 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  async redirects() {
+    return [
+      {
+        source: "/contact",
+        destination: "/#contact-form",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {

@@ -5,8 +5,6 @@ import { useEffect, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { site } from "@/lib/site";
 
-const BOOK_HREF = "/contact#contact-form";
-
 function useHideOnFocus() {
   const [hidden, setHidden] = useState(false);
   useEffect(() => {
@@ -97,6 +95,7 @@ function BookIcon() {
 export function QuickActions() {
   const pathname = usePathname();
   const hidden = useHideOnFocus();
+  const bookHref = pathname === "/" ? "#contact-form" : "/#contact-form";
 
   if (pathname === "/thank-you") return null;
 
@@ -159,7 +158,7 @@ export function QuickActions() {
           <span className="block w-full text-center text-[10px] font-semibold tracking-tight truncate">Instagram</span>
         </a>
         <a
-          href={BOOK_HREF}
+          href={bookHref}
           onClick={() => track("book")}
           aria-label="Book an appointment"
           className="flex flex-col items-center justify-center gap-1 min-w-0 w-full text-center px-1 text-ink/75 transition-colors hover:text-brown active:scale-95"
@@ -225,7 +224,7 @@ export function QuickActions() {
           </span>
         </a>
         <a
-          href={BOOK_HREF}
+          href={bookHref}
           onClick={() => track("book")}
           aria-label="Book an appointment"
           className="group/rail relative flex h-11 w-11 items-center justify-center rounded-full border border-border bg-white text-ink shadow-[0_4px_16px_rgba(46,36,33,0.1)] transition-colors hover:border-brown hover:text-brown"
