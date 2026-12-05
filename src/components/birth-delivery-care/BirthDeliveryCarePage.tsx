@@ -1,7 +1,6 @@
 "use client";
 
 import { Suspense, useState } from "react";
-import Image from "next/image";
 import { Container } from "@/components/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { EnquiryForm } from "@/components/page/EnquiryForm";
@@ -176,17 +175,13 @@ export function BirthDeliveryCarePage() {
             </div>
           </div>
 
-          <div className="relative mx-auto flex h-[380px] w-full max-w-lg items-center justify-center overflow-hidden rounded-[32px] bg-pink p-3.5 sm:h-[460px] sm:p-4 shadow-[0_12px_40px_rgba(46,36,33,0.08)]">
-            <div className="relative h-full w-full overflow-hidden rounded-[24px]">
-              <Image
-                src="/images/image3.jpg"
-                alt="Dr. Santoshi Nandigam with a newborn at BirthWave"
-                fill
-                sizes="(min-width: 1280px) 500px, 90vw"
-                className="object-cover object-[center_20%]"
-                priority
-              />
-            </div>
+          <div className="relative mx-auto w-full max-w-lg rounded-[32px] bg-pink p-3.5 shadow-[0_12px_40px_rgba(46,36,33,0.08)] sm:p-4">
+            <p className="mb-3 px-2 pt-1 font-display text-lg font-bold text-ink sm:px-3">
+              Request an appointment
+            </p>
+            <Suspense fallback={<div className="h-[500px] animate-pulse rounded-[24px] bg-white/80" />}>
+              <EnquiryForm defaultService="normal-birth-delivery" compact />
+            </Suspense>
           </div>
         </Container>
       </section>
