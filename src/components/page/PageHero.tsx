@@ -1,7 +1,8 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { Container } from "@/components/Container";
 import { LineArtIllustration, type LineArtVariant } from "@/components/illustrations/LineArt";
+import { EnquiryForm } from "@/components/page/EnquiryForm";
 import { site } from "@/lib/site";
 
 const ACCENT = {
@@ -16,9 +17,6 @@ const ACCENT_BG = {
   coral: "bg-pink",
 } as const;
 
-// Soft overlapping colour-field, echoing the Home hero's visual language,
-// so illustration-led heroes (no real photo available) feel as complete as
-// photo-led ones rather than a small icon floating in a flat colour box.
 const ACCENT_BLOBS = {
   rose: ["bg-rose/25", "bg-brown/10", "bg-blue/15"],
   blue: ["bg-blue/25", "bg-rose/15", "bg-brown/10"],
@@ -32,6 +30,7 @@ export function PageHero({
   accent = "rose",
   image,
   illustration,
+  formService,
   bookHref = "#contact-form",
 }: {
   eyebrow: string;
@@ -40,15 +39,14 @@ export function PageHero({
   accent?: keyof typeof ACCENT;
   image?: { src: string; alt: string; objectPosition?: string };
   illustration?: LineArtVariant;
+  formService?: string;
   bookHref?: string;
 }) {
   return (
     <section className="bg-cream py-16 md:py-20">
       <Container className="grid items-center gap-12 xl:grid-cols-[1.1fr_0.9fr] xl:gap-16">
         <div>
-          <p
-            className={`text-[13px] font-semibold uppercase tracking-[0.14em] ${ACCENT[accent]}`}
-          >
+          <p className={`text-[13px] font-semibold uppercase tracking-[0.14em] ${ACCENT[accent]}`}>
             {eyebrow}
           </p>
           <h1 className="mt-4 max-w-xl font-display text-[28px] sm:text-[38px] md:text-[46px] font-bold leading-[1.1] text-ink">
@@ -73,39 +71,39 @@ export function PageHero({
           </div>
         </div>
 
-        <div
-          className={`relative mx-auto flex h-[380px] w-full max-w-lg items-center justify-center overflow-hidden rounded-[32px] ${ACCENT_BG[accent]} p-3.5 sm:h-[460px] sm:p-4`}
-        >
-          {image ? (
-            <div className="relative h-full w-full overflow-hidden rounded-[24px]">
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
-                sizes="(min-width: 1280px) 500px, 90vw"
-                className={`object-cover ${image.objectPosition ?? "object-top"}`}
-                priority
-              />
+        <div className="relative mx-auto w-full max-w-lg">
+          {formService ? (
+            <div className={`rounded-[32px] ${ACCENT_BG[accent]} p-3.5 sm:p-4`}>
+              <p className="mb-3 px-2 pt-1 font-display text-lg font-bold text-ink sm:px-3">
+                Request an appointment
+              </p>
+              <Suspense fallback={<div className="h-[500px] animate-pulse rounded-[24px] bg-white/80" />}>
+                <EnquiryForm defaultService={formService} compact />
+              </Suspense>
+            </div>
+          ) : image ? (
+            <div className={`relative flex h-[380px] w-full items-center justify-center overflow-hidden rounded-[32px] ${ACCENT_BG[accent]} p-3.5 sm:h-[460px] sm:p-4`}>
+              <div className="relative h-full w-full overflow-hidden rounded-[24px]">
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  sizes="(min-width: 1280px) 500px, 90vw"
+                  className={`object-cover ${image.objectPosition ?? "object-top"}`}
+                  priority
+                />
+              </div>
             </div>
           ) : (
-            <>
-              <div
-                className={`absolute -left-8 top-10 h-52 w-52 rounded-full ${ACCENT_BLOBS[accent][0]}`}
-                aria-hidden="true"
-              />
-              <div
-                className={`absolute right-0 top-0 h-40 w-40 rounded-full ${ACCENT_BLOBS[accent][1]}`}
-                aria-hidden="true"
-              />
-              <div
-                className={`absolute bottom-0 right-6 h-48 w-48 rounded-full ${ACCENT_BLOBS[accent][2]}`}
-                aria-hidden="true"
-              />
+            <div className={`relative flex h-[380px] w-full items-center justify-center overflow-hidden rounded-[32px] ${ACCENT_BG[accent]} p-3.5 sm:h-[460px] sm:p-4`}>
+              <div className={`absolute -left-8 top-10 h-52 w-52 rounded-full ${ACCENT_BLOBS[accent][0]}`} aria-hidden="true" />
+              <div className={`absolute right-0 top-0 h-40 w-40 rounded-full ${ACCENT_BLOBS[accent][1]}`} aria-hidden="true" />
+              <div className={`absolute bottom-0 right-6 h-48 w-48 rounded-full ${ACCENT_BLOBS[accent][2]}`} aria-hidden="true" />
               <LineArtIllustration
                 variant={illustration ?? "pregnancy"}
                 className="relative h-64 w-64 opacity-90 sm:h-72 sm:w-72"
               />
-            </>
+            </div>
           )}
         </div>
       </Container>
